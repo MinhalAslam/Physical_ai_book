@@ -1,0 +1,24 @@
+```mermaid
+graph TD
+    A[User Accesses Book] --> B[Home/Intro Page]
+    B --> C{Navigation Choice}
+    C -->|Chapter List| D[Chapter 1 Overview]
+    C -->|Table of Contents| E[Full Navigation Menu]
+    C -->|Direct Link| F[Specific Lesson]
+
+    D --> G[Lesson 1 Content]
+    D --> H[Lesson 2 Content]
+    D --> I[Lesson 3 Content]
+    D --> J[Lesson 4 Content]
+
+    G --> K[Next/Previous Navigation]
+    H --> K
+    I --> K
+    J --> K
+    K --> D
+
+    style A fill:#e1f5fe
+    style D fill:#fff3e0
+    style G fill:#f3e5f5
+    style K fill:#e8f5e8
+```

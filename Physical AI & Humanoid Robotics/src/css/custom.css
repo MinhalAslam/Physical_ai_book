@@ -1,0 +1,134 @@
+/**
+ * Custom CSS for the Physical AI Book
+ * Contains styling specific to educational content
+ */
+
+/* Custom styles for educational elements */
+
+.lesson-objectives {
+  background-color: #f0f9ff;
+  border-left: 4px solid #2563eb;
+  padding: 16px;
+  margin: 16px 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.lesson-objectives h3 {
+  margin-top: 0;
+  color: #1e40af;
+}
+
+.key-concept {
+  background-color: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  font-weight: 500;
+}
+
+.definition-box {
+  background-color: #dbeafe;
+  border: 1px solid #3b82f6;
+  border-radius: 4px;
+  padding: 12px;
+  margin: 12px 0;
+  position: relative;
+}
+
+.definition-box:before {
+  content: "📖";
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  font-size: 1.2em;
+}
+
+.example-box {
+  background-color: #ecfdf5;
+  border: 1px solid #10b981;
+  border-radius: 4px;
+  padding: 12px;
+  margin: 12px 0;
+  position: relative;
+}
+
+.example-box:before {
+  content: "💡";
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  font-size: 1.2em;
+}
+
+/* Navigation enhancements */
+.navbar {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Code block enhancements */
+code {
+  background-color: #f3f4f6;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
+/* Table styling for educational content */
+.markdown table {
+  display: table;
+}
+
+.markdown table th, .markdown table td {
+  border: 1px solid #d1d5db;
+  padding: 6px 13px;
+}
+
+.markdown table th {
+  background-color: #f9fafb;
+  font-weight: 600;
+}
+
+/* Custom styling for next/previous lesson links */
+.lesson-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.lesson-navigation a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.lesson-navigation a:hover {
+  text-decoration: underline;
+}
+
+.lesson-navigation a.prev {
+  text-align: left;
+}
+
+.lesson-navigation a.next {
+  text-align: right;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .lesson-navigation {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .lesson-navigation a {
+    text-align: center !important;
+  }
+}

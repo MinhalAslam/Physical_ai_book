@@ -1,0 +1,175 @@
+# Content API Contract
+
+## Purpose
+This contract defines the interface for retrieving and managing Physical AI book content. While Docusaurus primarily serves static content, this contract ensures consistent data structures for any dynamic features or content management.
+
+## Endpoints
+
+### GET /api/content/chapters
+Retrieve all available chapters in the book
+
+**Response**:
+```json
+{
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "Introduction to Physical AI",
+      "description": "Understanding the core concepts of embodied intelligence",
+      "position": 1,
+      "lessonsCount": 4,
+      "estimatedTime": 60,
+      "lessons": [
+        {
+          "id": "lesson-1-1",
+          "title": "Foundations of Physical AI",
+          "description": "Understanding the core concepts of embodied intelligence",
+          "position": 1,
+          "estimatedTime": 15,
+          "objectives": [
+            "Understand what Physical AI is",
+            "Learn about embodied intelligence principles"
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+**Status Codes**:
+- 200: Success
+- 500: Server error
+
+### GET /api/content/chapters/{chapterId}
+Retrieve a specific chapter and its lessons
+
+**Path Parameters**:
+- chapterId: The ID of the chapter to retrieve
+
+**Response**:
+```json
+{
+  "id": "chapter-1",
+  "title": "Introduction to Physical AI",
+  "description": "Understanding the core concepts of embodied intelligence",
+  "position": 1,
+  "lessonsCount": 4,
+  "estimatedTime": 60,
+  "lessons": [
+    {
+      "id": "lesson-1-1",
+      "title": "Foundations of Physical AI",
+      "description": "Understanding the core concepts of embodied intelligence",
+      "position": 1,
+      "content": "# Foundations of Physical AI\n\n[Content in Markdown format]",
+      "estimatedTime": 15,
+      "objectives": [
+        "Understand what Physical AI is",
+        "Learn about embodied intelligence principles"
+      ],
+      "prerequisites": [
+        "Basic understanding of AI concepts"
+      ],
+      "examples": [
+        {
+          "type": "code",
+          "language": "python",
+          "code": "print('Hello Physical AI')"
+        }
+      ]
+    }
+  ]
+}
+```
+
+**Status Codes**:
+- 200: Success
+- 404: Chapter not found
+- 500: Server error
+
+### GET /api/content/lessons/{lessonId}
+Retrieve a specific lesson content
+
+**Path Parameters**:
+- lessonId: The ID of the lesson to retrieve
+
+**Response**:
+```json
+{
+  "id": "lesson-1-1",
+  "title": "Foundations of Physical AI",
+  "description": "Understanding the core concepts of embodied intelligence",
+  "position": 1,
+  "chapterId": "chapter-1",
+  "content": "# Foundations of Physical AI\n\n[Content in Markdown format]",
+  "estimatedTime": 15,
+  "objectives": [
+    "Understand what Physical AI is",
+    "Learn about embodied intelligence principles"
+  ],
+  "prerequisites": [
+    "Basic understanding of AI concepts"
+  ],
+  "examples": [
+    {
+      "type": "code",
+      "language": "python",
+      "code": "print('Hello Physical AI')"
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "filename": "physical-ai-overview.pdf",
+      "path": "/static/files/physical-ai-overview.pdf",
+      "type": "pdf",
+      "description": "Overview of Physical AI concepts"
+    }
+  ]
+}
+```
+
+**Status Codes**:
+- 200: Success
+- 404: Lesson not found
+- 500: Server error
+
+## Error Response Format
+
+All error responses follow this format:
+
+```json
+{
+  "error": {
+    "code": "ERROR_CODE",
+    "message": "Human-readable error message",
+    "details": "Additional error details if applicable"
+  }
+}
+```
+
+## Content Structure
+
+### Chapter Object
+- id: Unique identifier for the chapter
+- title: Display title of the chapter
+- description: Brief description of the chapter content
+- position: Order of the chapter in the book
+- lessonsCount: Number of lessons in the chapter
+- estimatedTime: Estimated time to complete the chapter in minutes
+
+### Lesson Object
+- id: Unique identifier for the lesson
+- title: Display title of the lesson
+- description: Brief description of the lesson content
+- position: Order of the lesson within the chapter
+- content: Main content in Markdown format
+- estimatedTime: Estimated time to complete the lesson in minutes
+- objectives: Array of learning objectives
+- prerequisites: Array of knowledge required before this lesson
+- examples: Array of code examples or practical exercises
+- resources: Array of additional resources for the lesson
+
+## Versioning
+This contract follows semantic versioning. Breaking changes will increment the major version number.

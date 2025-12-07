@@ -1,0 +1,20 @@
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant B as Book Site
+    participant C as Chapter
+    participant L as Lesson
+
+    U->>B: Visit Physical AI Book Site
+    B->>U: Display Home/Intro Page
+    U->>B: Navigate to Chapter 1
+    B->>C: Load Chapter Structure
+    C->>U: Show Lesson List
+    U->>B: Select Lesson 1
+    B->>L: Load Lesson Content
+    L->>U: Display Lesson with Content
+    U->>L: Read Content and Exercises
+    L->>U: Show Hands-on Exercise
+    U->>U: Complete Exercise
+    U->>B: Navigate to Next Lesson
+```
